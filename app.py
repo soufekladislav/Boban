@@ -10304,5 +10304,8 @@ def health():
     }), (200 if db_ok else 503)
 
 
+from fresh_feedback import register_flask
+register_flask(app,"boban",lambda: {"id":current_user.id,"name":current_user.name,"admin":current_user.is_admin} if current_user.is_authenticated and current_user.is_active else None,back="/")
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
