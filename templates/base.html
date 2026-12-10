@@ -32,6 +32,7 @@
     </div>
     {% if project is defined %}
     <nav class="sidebar-nav" aria-label="Navigace projektu">
+      <a href="/feedback">Zpětná vazba</a>
       <div class="sidebar-label">{{ project.name }}{% if project_access_role(project.id)=='visitor' %}<span class="read-only-label">READ ONLY</span>{% endif %}</div>
       <a href="{{ url_for('project', project_id=project.id) }}" class="{{ 'active' if request.endpoint=='project' else '' }}"><span>●</span> Boban</a>
       <a href="{{ url_for('project_goals', project_id=project.id) }}" class="{{ 'active' if request.endpoint=='project_goals' else '' }}"><span>◎</span> Cíle</a>
